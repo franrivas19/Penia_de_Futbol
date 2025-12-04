@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Añadir Jugador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Añadir Jugador</h1>
+        <nav>
+            <a class="navBtn" href="{{ url_for('index') }}">Inicio</a>
+            <a class="navBtn" href="{{ url_for('logout') }}">Cerrar sesión</a>
+            {% if 'user' in session and session['user'] == 'admin' %}
+                <a class="navBtn" href="{{ url_for('admin') }}">Panel Admin</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <section id="clasificacion">
+        <h2>Nuevo Jugador</h2>
+        <p class="description">Añade un nuevo jugador a la peña.</p>
+        <form method="post" action="{{ url_for('add_player') }}">
+            <table>
+                <tbody>
+                    <tr>
+                        <td><label for="nombre">Nombre:</label></td>
+                        <td><input type="text" id="nombre" name="nombre" required></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="text-align: right;">
+                            <button type="submit">Añadir jugador</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </form>
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+        {% if success %}
+            <p style="color: green;">{{ success }}</p>
+        {% endif %}
+    </section>
+
+    <footer>
+        &copy; {{ year }} PeñaFutbol - Añadir Jugador
+    </footer>
+</body>
+</html>

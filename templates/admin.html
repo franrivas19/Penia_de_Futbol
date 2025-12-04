@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administración</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Panel de Administración</h1>
+        <nav>
+            <a class="navBtn" href="{{ url_for('add_match') }}">Añadir Partido</a>
+            <a class="navBtn" href="{{ url_for('add_player') }}">Añadir Jugador</a>
+            <a class="navBtn" href="{{ url_for('manage_users') }}">Gestión de Usuarios</a>
+            <a class="navBtn" href="{{ url_for('logout') }}">Cerrar Sesión</a>
+        </nav>
+    </header>
+    <main id="clasificacion">
+        <h2>Bienvenido, Administrador</h2>
+        <p class="description">
+            Desde este panel puedes gestionar partidos, jugadores y acceder a las funciones administrativas de la peña.
+        </p>
+        <section>
+            <article>
+                <h3>Añadir Partido</h3>
+                <p>Registra un nuevo partido en la base de datos.</p>
+                <a class="navBtn" href="'{{ url_for('add_match') }}'">Ir a Añadir Partido</button>
+            </article>
+            <article>
+                <h3>Añadir Jugador</h3>
+                <p>Agrega un nuevo jugador a la plantilla.</p>
+                <a class="navBtn" href="{{ url_for('add_player') }}">Ir a Añadir Jugador</a>
+            </article>
+            <article>
+                <h3>Gestión de Usuarios</h3>
+                <p>Administra los usuarios y sus permisos.</p>
+                <a class="navBtn" href="{{ url_for('manage_users') }}">Ir a Gestión de Usuarios</a>
+            </article>
+        </section>
+    </main>
+    <footer>
+        &copy; {{ current_year }} Peña de Fútbol - Panel de Administración
+    </footer>
+</body>
+</html></p></main>

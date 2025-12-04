@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <title>Peña de Futbol Sala - Votar MVP</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<div id="mvp-votacion">
+    <h2>Votación MVP del Último Partido</h2>
+    <div class="description">
+        Elige al jugador más valioso del último partido.<br>
+        <span style="font-size:0.9em;color:#666;">
+            (No puedes votarte a ti mismo. Votación abierta de jueves 22:00 a viernes 20:59)
+        </span>
+    </div>
+    {% if not puede_votar %}
+        <p style="color:#b00;font-weight:bold;">Solo los jugadores del último partido pueden votar.</p>
+    {% elif not votacion_abierta %}
+        <p style="color:#b00;font-weight:bold;">La votación está cerrada. Vuelve entre jueves 22:00 y viernes 20:59.</p>
+    {% else %}
+        <form method="POST" action="{{ url_for('votar_mvp') }}">
+            <ul class="jugadores-lista">
+                {% for jugador in jugadores_partido %}
+                    {% if jugador.nombre != usuario_actual %}
+                        <li>
+                            <label>
+                                <input type="radio" name="mvp" value="{{ jugador.nombre }}" required>
+                                {{ jugador.nombre }}
+                            </label>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+            <button type="submit">Votar MVP</button>
+        </form>
+    {% endif %}
+
+    <h3 style="margin-top:2em;">Votos actuales</h3>
+    <ul class="jugadores-lista">
+        {% for nombre, votos in votos_mvp.items() %}
+            <li><strong>{{ nombre }}</strong>: {{ votos }} voto{{ 's' if votos != 1 else '' }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}</span>

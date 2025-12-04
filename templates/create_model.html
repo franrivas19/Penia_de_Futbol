@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creador de Modelo de Voz</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header>
+        <nav>    
+            <button class="navBtn" onclick="window.location.href='/'">Calcular Similitud Voz</button>
+            <button class="navBtn" onclick="window.location.href='/voice_search'">Buscar Modelo Similitud</button>
+            <button class="navBtn" onclick="window.location.href='/models'">Modelos</button>
+        </nav>
+    </header>
+    <h1>Creador de Modelo de Voz</h1>
+    <h2 class="description">Crea un modelo de voz con una imagen y con 12 audios para entrenar</h2>
+    <div id="app">
+        <h2>Nombre del modelo</h2>
+        <input type="text" id="modelName">
+
+        <h2>Imagen del modelo <i>(mejor tamaño 500x375)</i></h2>
+        <input type="file" id="imageInput" accept="image/*.jpg, image/*.jpeg, image/*.png">
+        <h2>URL del modelo (opcional)</h2>
+        <input type="url" id="modelUrl" placeholder="Introduce una URL">
+        <button id="uploadImageBtn">Ver imagen para luego subir</button>
+        <p id="status"></p>
+
+        <h2>Vista previa de la imagen</h2>
+        <img id="imagePreview">
+
+        <h2>¡Sube los archivos de audio! ¡Puedes subir hasta 12!</h2>
+        <input type="file" id="audioInput" multiple accept="audio/*.mp3, audio/*.wav">
+
+        <h2>Vista previa del audio</h2>
+        <div id="audiosPreview"></div>
+
+        <button id="compareBtn">Crear modelo</button>
+
+        <h3 id="statusText"></h3>
+    </div>
+
+    <script src="/static/create_model.js"></script>
+</body>
+</html>

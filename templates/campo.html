@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Último partido</title>
+</head>
+<body>
+  <h1>Último partido</h1>
+<div class="contenedor">
+  <!-- Equipo A -->
+  <div class="campo">
+    {% for j in equipo_a %}
+      <div class="jugador" style="top:{{ j.y }}%; left:{{ j.x }}%;">
+        {{ j.inicial }}
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Equipo B -->
+  <div class="campo">
+    {% for j in equipo_b %}
+      <div class="jugador b" style="top:{{ j.y }}%; left:{{ j.x }}%;">
+        {{ j.inicial }}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .contenedor {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+.campo {
+    width: 600px;
+    height: 600px;
+    background: url('/static/campo.png') center center / cover no-repeat;
+    border: 2px solid black;
+    position: relative;
+}
+
+
+  .jugador {
+    width: 50px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: #000;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    position: absolute;
+  }
+
+  .jugador.b {
+    background: #f1f1f1;
+    color:#000;
+  }
+</style>
+
+</body>
+</html>

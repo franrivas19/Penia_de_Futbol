@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Usuarios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Gestión de Usuarios</h1>
+        <nav>
+            <a class="navBtn" href="{{ url_for('admin') }}">Inicio</a>
+            <a class="navBtn" href="{{ url_for('logout') }}">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <section id="clasificacion">
+        <h2>Editar Usuarios</h2>
+        <p class="description">Modifica las estadísticas, el nombre o la contraseña de los usuarios.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Goles</th>
+                    <th>Partidos</th>
+                    <th>Editar Nombre</th>
+                    <th>Cambiar Contraseña</th>
+                    <th>Guardar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <form method="POST" action="{{ url_for('update_user', user_id=user.id) }}">
+                        <td>
+                            <input type="text" name="name" value="{{ user.nombre }}" required>
+                        </td>
+                        <td>
+                            <input type="number" name="goals" value="{{ user.goles }}" min="0" required>
+                        </td>
+                        <td>
+                            <input type="number" name="partidos" value="{{ user.partidos }}" min="0" required>
+                        </td>
+                        <td>
+                            <input type="text" name="new_name" placeholder="Nuevo nombre">
+                        </td>
+                        <td>
+                            <input type="password" name="new_password" placeholder="Nueva contraseña">
+                        </td>
+                        <td>
+                            <button type="submit">Guardar</button>
+                        </td>
+                    </form>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        &copy; {{ year }} PeñaFutbol - Gestión de Usuarios
+    </footer>
+</body>
+</html>

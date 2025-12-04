@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Similitud de Voz</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header>
+        <nav>    
+            <button class="navBtn" onclick="window.location.href='/create_model'">Crear Modelo Voz</button>
+            <button class="navBtn" onclick="window.location.href='/'">Calcular Similitud Modelo</button>
+            <button class="navBtn" onclick="window.location.href='/models'">Modelos</button>
+        </nav>
+    </header>
+    <h1>Buscador de Similitud de Voz</h1>
+    <h2 class="description">Graba o sube un audio y el programa te dirá qué modelo de voz se parece más</h2>
+    <div id="app">
+        <h2>Graba tu voz</h2>
+        <button id="recordBtn">Grabar</button>
+        <p id="status"></p>
+
+        <h2>Vista previa de la grabación</h2>
+        <audio id="recordPreview" controls></audio>
+
+        <h2>O sube un archivo de audio</h2>
+        <input type="file" id="audioInput">
+
+        <h2>Vista previa del audio</h2>
+        <audio id="audioPreview" controls></audio>
+
+        <h3 id="statusText"></h3>
+
+        <h2>Resultados</h2>
+        <button id="compareBtn">Buscar</button>
+        <p id="result"></p>
+        <div class="carousel">
+            <div class="carousel-item large-item" id="result1">
+                <img class="carousel-img" id="resultImg">
+                <b><p class="carousel-text" id="resultText"></p></b>
+            </div>
+            <div class="carousel-item small-item" id="result2">
+                <img class="carousel-img" id="resultImg2">
+                <b><p class="carousel-text small-text" id="resultText2"></p></b>
+            </div>
+            <div class="carousel-item small-item" id="result3">
+                <img class="carousel-img" id="resultImg3">
+                <b><p class="carousel-text small-text" id="resultText3"></p></b>
+            </div>
+        </div>
+        
+    </div>
+
+    <script src="/static/voice_search_script.js"></script>
+</body>
+</html>
